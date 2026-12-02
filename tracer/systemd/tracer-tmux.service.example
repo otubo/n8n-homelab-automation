@@ -1,0 +1,15 @@
+[Unit]
+Description=Tracer Shared Debug Terminal
+
+[Service]
+Type=oneshot
+User=__HOMELAB_USER__
+WorkingDirectory=__HOMELAB_HOME__
+RemainAfterExit=yes
+ExecStartPre=/usr/bin/mkdir -p __HOMELAB_HOME__/.mcp-tmux
+ExecStartPre=/usr/bin/chmod 700 __HOMELAB_HOME__/.mcp-tmux
+ExecStart=/usr/bin/tmux -S __HOMELAB_HOME__/.mcp-tmux/debug.sock new-session -d -s shared-debug
+ExecStop=-/usr/bin/tmux -S __HOMELAB_HOME__/.mcp-tmux/debug.sock kill-server
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,57 @@
+{
+  "name": "tracer power monitor",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tracer-power",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c56a7847-8a16-473b-9bf2-abe6996ba922",
+      "name": "Webhook"
+    },
+    {
+      "parameters": {
+        "fromEmail": "monitor@example.invalid",
+        "toEmail": "alerts@example.invalid",
+        "subject": "={{ '⚠️ Homelab Alert - ' + $json.body.hostname + ': ' + $json.body.event }}",
+        "html": "=<h2>⚠️ Homelab Power Alert</h2>\n\n<p><b>Host:</b> {{ $json.body.hostname }}</p>\n<p><b>Event:</b> {{ $json.body.event }}</p>\n<p><b>Timestamp:</b> {{ $now.toISO() }}</p>\n<p><b>Test:</b> {{ $json.body.test ?? false }}</p>\n\n<hr>\n<p>Homelab Infrastructure Monitoring</p>\n<p>Powered by n8n</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "810d3819-fc77-4d84-8543-f71ac01d3c9d",
+      "name": "Send an Email"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false
+}

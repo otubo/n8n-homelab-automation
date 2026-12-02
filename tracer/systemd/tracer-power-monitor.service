@@ -1,0 +1,21 @@
+[Unit]
+Description=Tracer Power Monitor
+After=network-online.target systemd-journald.service
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/homelab/tracer-power-monitor.env
+Type=simple
+ExecStart=/usr/bin/python3 -u /opt/tracer-power-monitor/monitor.py
+Restart=always
+RestartSec=10
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/tracer-power-monitor
+
+[Install]
+WantedBy=multi-user.target

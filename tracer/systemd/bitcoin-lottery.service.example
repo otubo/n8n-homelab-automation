@@ -1,0 +1,17 @@
+[Unit]
+Description=Bitcoin Solo Lottery Miner
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cgminer -T -c __HOMELAB_HOME__/.cgminer/cgminer.conf
+Restart=on-failure
+RestartSec=30
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

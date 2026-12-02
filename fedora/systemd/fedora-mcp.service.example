@@ -1,0 +1,15 @@
+[Unit]
+Description=Fedora AI Lab MCP Server
+Requires=fedora-tmux.service
+After=fedora-tmux.service
+
+[Service]
+Type=simple
+User=__HOMELAB_USER__
+WorkingDirectory=__HOMELAB_HOME__/projects/fedora-mcp
+ExecStart=__HOMELAB_HOME__/projects/fedora-mcp/.venv/bin/python -u __HOMELAB_HOME__/projects/fedora-mcp/server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

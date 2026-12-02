@@ -1,0 +1,16 @@
+[Unit]
+Description=Tracer Network Lab MCP Server
+Requires=tracer-tmux.service
+After=tracer-tmux.service
+
+[Service]
+EnvironmentFile=/etc/homelab/tracer-mcp.env
+Type=simple
+User=__HOMELAB_USER__
+WorkingDirectory=__HOMELAB_HOME__/projects/tracer-mcp
+ExecStart=__HOMELAB_HOME__/projects/tracer-mcp/.venv/bin/python -u __HOMELAB_HOME__/projects/tracer-mcp/server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

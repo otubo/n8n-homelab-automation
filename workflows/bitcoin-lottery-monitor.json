@@ -1,0 +1,57 @@
+{
+  "name": "bitcoin lottery monitor",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bitcoin-block-found",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4d6f3f44-648d-4570-9443-3d05832d63af",
+      "name": "Webhook"
+    },
+    {
+      "parameters": {
+        "fromEmail": "monitor@example.invalid",
+        "toEmail": "alerts@example.invalid",
+        "subject": "={{ ($json.body.test ? '[TEST] ' : '') + '₿ BITCOIN LOTTERY — BLOCK FOUND!' }}",
+        "html": "=<h1>₿ BITCOIN LOTTERY</h1>\n\n<h2>WE FOUND A BLOCK!</h2>\n\n<p>Our little 2013 ASIC did it!</p>\n\n<table cellpadding=\"8\">\n  <tr>\n    <td><b>Host</b></td>\n    <td>{{ $json.body.hostname }}</td>\n  </tr>\n  <tr>\n    <td><b>Blocks found</b></td>\n    <td>{{ $json.body.blocks }}</td>\n  </tr>\n  <tr>\n    <td><b>Hashrate</b></td>\n    <td>{{ $json.body.hashrate }} MH/s</td>\n  </tr>\n  <tr>\n    <td><b>Best share</b></td>\n    <td>{{ $json.body.best_share }}</td>\n  </tr>\n  <tr>\n    <td><b>Timestamp</b></td>\n    <td>{{ $json.body.timestamp }}</td>\n  </tr>\n  <tr>\n    <td><b>Test</b></td>\n    <td>{{ $json.body.test }}</td>\n  </tr>\n</table>\n\n<p>Verify the block and reward with Public Pool.</p>\n\n<hr>\n<p>Powered by a Raspberry Pi and a dream.</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "c9975773-7c36-4426-89cc-9d8af47faeaa",
+      "name": "Send an Email"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false
+}
